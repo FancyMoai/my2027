@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MY 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f8;--su:#fff;--tx:#18213b;--mu:#68728c;--ac:#3f4db0;--ln:#dce1ec;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1528;--su:#182038;--tx:#e8ebf5;--mu:#98a2be;--ac:#93a0f5;--ln:#2a3455;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,.big{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:2.8rem}.big{font-size:2rem}
+main,#login{max-width:640px;margin:auto;padding:24px 16px 96px}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--su);border:1px solid var(--ln);border-radius:10px;padding:10px 12px}
+input,select,textarea{width:100%;margin:4px 0 12px}
+input[type=checkbox]{width:auto}input[type=color]{height:44px;padding:4px}
+button{cursor:pointer}.go{background:var(--ac);border-color:var(--ac);color:var(--su)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--su);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;display:flex;flex-direction:column;align-items:center;font-size:.75rem;color:var(--mu)}
+nav [aria-current]{color:var(--ac)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;border-block:1px solid var(--ln);padding:12px 0;color:var(--mu)}
+.stats b{display:block;font-size:1.5rem;color:var(--tx)}
+#grid{display:grid;grid-template-columns:20px repeat(12,1fr);gap:3px;font-size:.7rem;color:var(--mu);text-align:center}
+.px{height:22px;padding:0;border:0;border-radius:4px;background:var(--ln)}.hoy{outline:2px solid var(--tx)}
+#ult{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:8px 0 24px}
+dialog{width:min(560px,100%);max-width:100%;max-height:92dvh;border:0;border-radius:18px 18px 0 0;margin:auto auto 0;background:var(--bg);color:var(--tx);padding:16px}
+dialog::backdrop{background:#0008}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.ev{display:flex;gap:6px}
+article{white-space:pre-wrap;background:var(--su);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:10px}
+#msg{position:fixed;top:env(safe-area-inset-top);left:0;right:0;margin:0;text-align:center;background:var(--su);z-index:9}
+#msg:empty{display:none}.err{color:#d13a54}
+@media(min-width:820px){nav{top:0;right:auto;width:190px;flex-direction:column;justify-content:flex-start;border:0;border-right:1px solid var(--ln);padding:24px 8px}nav button{flex:0;flex-direction:row;gap:10px;font-size:1rem}#app main{margin-left:max(190px,calc(50% - 320px))}dialog{margin:auto;border-radius:18px}}
+</style>
+</head>
+<body>
+<p id="msg" role="status"></p>
+<section id="login" hidden>
+<h1>MY 2027</h1>
+<input id="mail" type="email" placeholder="Correo" autocomplete="email">
+<input id="pass" type="password" placeholder="Contraseña" autocomplete="current-password">
+<div class="row"><button id="entrar" class="go">Entrar</button><button id="crear">Crear cuenta</button><button id="google">Entrar con Google</button></div>
+</section>
+<div id="app" hidden>
+<nav>
+<button data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Inicio</button>
+<button data-v="pixels"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Píxeles</button>
+<button data-v="carta"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Carta</button>
+<button id="salir"><svg viewBox="0 0 24 24"><path d="M9 4H4v16h5M15 8l4 4-4 4M19 12H9"/></svg>Salir</button>
+</nav>
+<main>
+<section id="inicio">
+<h1>MY 2027</h1><p id="fecha"></p><p id="saludo" class="big"></p>
+<div class="bar"><i id="bar"></i></div><p><b id="pct"></b> del año. <span id="resto"></span></p>
+<button id="hoy" class="go"></button>
+<div class="stats"><div><b id="reg"></b>días registrados</div><div><b id="media"></b>nota media</div><div><b id="evn"></b>acontecimientos</div></div>
+Últimos días<div id="ult"></div>
+</section>
+<section id="pixels" hidden><h2>Year in Pixels</h2><div id="grid"></div></section>
+<section id="carta" hidden>
+<h2>Carta a mi yo del futuro</h2>
+<textarea id="texto" rows="10" placeholder="Querido yo:"></textarea>
+<label>Se abre el<input id="abre" type="date" value="2027-01-01"></label>
+<button id="sellar" class="go">Sellar carta</button>
+<h2 style="margin-top:28px">Tus cartas</h2><div id="lista"></div>
+</section>
+</main>
+</div>
+<dialog id="dia">
+<div class="row"><button id="ant">Anterior</button><button id="cerrar">Cerrar</button><button id="sig">Siguiente</button></div>
+<h2 id="dt" style="margin-top:16px"></h2>
+<label>Valoración<select id="nota"><option value="">Sin valorar</option></select></label>
+<label><input id="man" type="checkbox"> Elegir el color a mano</label><input id="color" type="color" aria-label="Color del día">
+<label>Estado de ánimo<select id="animo"><option value="">Sin indicar</option><option>Genial</option><option>Bien</option><option>Normal</option><option>Cansado</option><option>Estresado</option><option>Triste</option></select></label>
+Acontecimientos<div id="evs"></div><p><button id="mas">Añadir acontecimiento</button></p>
+<label>Resumen del día<textarea id="resumen" rows="5"></textarea></label>
+<label>Recuerdo destacado<textarea id="destacado" rows="2"></textarea></label>
+<p id="est" role="status"></p>
+<button id="guardar" class="go" style="width:100%">Guardar día</button>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script>
+// Pega aquí los dos datos de tu proyecto (la clave "publishable" es pública por diseño)
+const SB_URL='PEGA_TU_PROJECT_URL', SB_KEY='PEGA_TU_PUBLISHABLE_KEY';
+
+const $=id=>document.getElementById(id), el=t=>document.createElement(t);
+const INI='2027-01-01', FIN='2027-12-31';
+const FRASES=['Domingo: repasa tu semana.','Lunes: empieza con calma.','Martes: a por ello.','Miércoles: mitad de semana.','Jueves: ya queda menos.','Viernes: guarda lo mejor.','Sábado: crea un recuerdo.'];
+const iso=d=>d.toLocaleDateString('sv'), num=s=>Date.parse(s)/864e5;
+const mover=(s,n)=>new Date((num(s)+n)*864e5).toISOString().slice(0,10);
+const fmt=s=>new Date(s+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const colorDe=d=>!d?'':d.color||(d.nota?`hsl(${(d.nota-1)*14} 62% 50%)`:'var(--mu)');
+let sb, uid=null, dias={}, sel, sucio=false;
+
+function say(t,err){const m=$('msg');m.textContent=t;m.className=err?'err':'';clearTimeout(say.t);if(!err)say.t=setTimeout(()=>m.textContent='',5000)}
+function celda(f){const b=el('button');b.className='px'+(f===iso(new Date())?' hoy':'');b.style.background=colorDe(dias[f]);b.title=fmt(f);b.setAttribute('aria-label',b.title);b.onclick=()=>abrir(f);return b}
+
+function pintar(){
+  const hoy=iso(new Date()), base=hoy<INI?INI:hoy>FIN?FIN:hoy;
+  const t=Math.min(365,Math.max(0,num(hoy)-num(INI)+1));
+  $('fecha').textContent=fmt(hoy);
+  $('saludo').textContent=hoy<INI?`Días para 2027: ${num(INI)-num(hoy)}.`:FRASES[new Date().getDay()];
+  $('pct').textContent=(t/3.65).toFixed(1).replace('.',',')+' %';
+  $('bar').style.width=t/3.65+'%';
+  $('resto').textContent=`Días transcurridos: ${t}. Restantes: ${365-t}.`;
+  $('hoy').textContent=base===hoy?'Registrar hoy':base===INI?'Abrir el 1 de enero':'Abrir el 31 de diciembre';
+  $('hoy').onclick=()=>abrir(base);
+  const v=Object.values(dias), n=v.filter(d=>d.nota);
+  $('reg').textContent=v.length;
+  $('media').textContent=n.length?(n.reduce((a,d)=>a+d.nota,0)/n.length).toFixed(1).replace('.',','):'Sin datos';
+  $('evn').textContent=v.reduce((a,d)=>a+d.eventos.length,0);
+  $('ult').replaceChildren();
+  for(let i=13;i>=0;i--){const f=mover(base,-i);if(f>=INI)$('ult').append(celda(f))}
+  const g=$('grid'), hueco=x=>{const s=el('span');s.textContent=x;g.append(s)};
+  g.replaceChildren();hueco('');[...'EFMAMJJASOND'].forEach(hueco);
+  for(let d=1;d<=31;d++){hueco(d);for(let m=0;m<12;m++){const x=new Date(2027,m,d);x.getMonth()===m?g.append(celda(iso(x))):hueco('')}}
+}
+
+async function cargar(){
+  say('Cargando…');
+  const {data,error}=await sb.from('dias').select('*').gte('fecha',INI).lte('fecha',FIN);
+  if(error)return say('No se pudo cargar: '+error.message,1);
+  dias=Object.fromEntries(data.map(d=>[d.fecha,d]));say('');pintar();
+}
+
+function nuevoEv(txt){
+  const r=el('div'), i=el('input'), x=el('button');
+  r.className='ev';i.value=txt;i.placeholder='Qué pasó';x.textContent='Quitar';x.style.height='46px';x.style.marginTop='4px';
+  x.onclick=()=>{r.remove();sucio=true};r.append(i,x);$('evs').append(r);
+}
+function abrir(f){
+  const d=dias[f]||{};sel=f;sucio=false;$('est').textContent='';
+  $('dt').textContent=fmt(f);
+  for(const k of ['nota','animo','resumen','destacado'])$(k).value=d[k]||'';
+  $('man').checked=!!d.color;$('color').value=d.color||'#3f4db0';
+  $('evs').replaceChildren();(d.eventos||[]).forEach(e=>nuevoEv(e));
+  if(!$('dia').open)$('dia').showModal();
+}
+async function guardar(){
+  const fila={user_id:uid,fecha:sel,nota:+$('nota').value||null,color:$('man').checked?$('color').value:null,animo:$('animo').value||null,
+    eventos:[...$('evs').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean),resumen:$('resumen').value.trim(),destacado:$('destacado').value.trim()};
+  if(!dias[sel]&&!(fila.nota||fila.color||fila.animo||fila.eventos.length||fila.resumen||fila.destacado)){$('est').textContent='Añade al menos un dato.';return false}
+  $('guardar').disabled=true;$('est').textContent='Guardando…';
+  const {error}=await sb.from('dias').upsert(fila,{onConflict:'user_id,fecha'});
+  $('guardar').disabled=false;
+  $('est').textContent=error?'No se guardó: '+error.message:'Guardado';
+  if(error)return false;
+  dias[sel]=fila;sucio=false;pintar();return true;
+}
+async function ir(n){
+  if(sucio&&!await guardar())return;
+  if(!n)return $('dia').close();
+  const f=mover(sel,n);if(f>=INI&&f<=FIN)abrir(f);
+}
+
+async function cartas(){
+  const l=$('lista');l.textContent='Cargando…';
+  const a=await sb.rpc('mis_cartas'), b=await sb.from('cartas').select('id,texto');
+  if(a.error||b.error)return l.textContent='No se pudieron cargar las cartas.';
+  l.textContent=a.data.length?'':'Todavía no has sellado ninguna carta.';
+  for(const c of a.data){const p=el('article'), t=b.data.find(x=>x.id===c.id), f=c.abre.split('-').reverse().join('/');
+    p.textContent=t?`Abierta el ${f}\n\n${t.texto}`:`Sellada hasta el ${f}`;l.append(p)}
+}
+async function sellar(){
+  const texto=$('texto').value.trim(), abre=$('abre').value;
+  if(!texto||!abre)return say('Escribe la carta y elige una fecha.',1);
+  if(!confirm('No podrás editarla ni borrarla, y no se podrá leer hasta esa fecha. ¿Sellar?'))return;
+  $('sellar').disabled=true;
+  const {error}=await sb.from('cartas').insert({texto,abre});
+  $('sellar').disabled=false;
+  if(error)return say(error.message,1);
+  $('texto').value='';say('Carta sellada');cartas();
+}
+
+function ver(v){
+  for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==v;
+  for(const b of document.querySelectorAll('[data-v]'))b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  if(v==='carta')cartas();
+}
+async function acceso(fn){
+  const email=$('mail').value.trim(), password=$('pass').value;
+  if(!email.includes('@')||password.length<8)return say('Pon un correo válido y una contraseña de 8 caracteres o más.',1);
+  say('Un momento…');
+  const {data,error}=await fn({email,password});
+  if(error)return say(error.message,1);
+  say(data.session?'':'Revisa tu correo para confirmar la cuenta.');
+}
+
+for(let i=1;i<=10;i++)$('nota').add(new Option(i,i));
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>ver(b.dataset.v);
+$('dia').addEventListener('input',()=>sucio=true);
+$('dia').addEventListener('cancel',e=>{e.preventDefault();ir(0)});
+$('ant').onclick=()=>ir(-1);$('sig').onclick=()=>ir(1);$('cerrar').onclick=()=>ir(0);
+$('color').oninput=()=>$('man').checked=true;
+$('mas').onclick=()=>{nuevoEv('');sucio=true};$('guardar').onclick=guardar;$('sellar').onclick=sellar;
+
+if(!window.supabase||SB_URL.startsWith('PEGA')){$('login').hidden=false;say('Falta configurar Supabase en index.html.',1)}
+else{
+  sb=supabase.createClient(SB_URL,SB_KEY);
+  const vuelta=location.origin+location.pathname;
+  $('entrar').onclick=()=>acceso(c=>sb.auth.signInWithPassword(c));
+  $('crear').onclick=()=>acceso(c=>sb.auth.signUp({...c,options:{emailRedirectTo:vuelta}}));
+  $('google').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:vuelta}});if(error)say(error.message,1)};
+  $('salir').onclick=()=>sb.auth.signOut();
+  sb.auth.onAuthStateChange((_,s)=>setTimeout(()=>{
+    const id=s?.user.id||null;$('login').hidden=!!id;$('app').hidden=!id;
+    if(id!==uid){uid=id;dias={};$('dia').close();$('lista').textContent='';if(id){ver('inicio');pintar();cargar()}}
+  }));
+}
+</script>
+</body>
+</html>
