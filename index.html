@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>MY 2027</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f4f8;--su:#fff;--tx:#18213b;--mu:#68728c;--ac:#3f4db0;--ln:#dce1ec;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1528;--su:#182038;--tx:#e8ebf5;--mu:#98a2be;--ac:#93a0f5;--ln:#2a3455;color-scheme:dark}}
@@ -36,6 +36,10 @@ article{white-space:pre-wrap;background:var(--su);border:1px solid var(--ln);bor
 #msg{position:fixed;top:env(safe-area-inset-top);left:0;right:0;margin:0;text-align:center;background:var(--su);z-index:9}
 #msg:empty{display:none}.err{color:#d13a54}
 @media(min-width:820px){nav{top:0;right:auto;width:190px;flex-direction:column;justify-content:flex-start;border:0;border-right:1px solid var(--ln);padding:24px 8px}nav button{flex:0;flex-direction:row;gap:10px;font-size:1rem}#app main{margin-left:max(190px,calc(50% - 320px))}dialog{margin:auto;border-radius:18px}}
+body{font-family:Nunito,system-ui,sans-serif;line-height:1.7}
+h1,h2,.big{font-family:Fraunces,Georgia,serif;font-weight:400;font-style:normal;letter-spacing:-.01em;line-height:1.2}
+input,select,textarea{border-radius:18px}button{border-radius:999px;font-weight:600}nav button{border-radius:0}article{border-radius:22px}.px{border-radius:9px}.stats b{font-family:Fraunces,Georgia,serif;font-weight:500}
+@media(min-width:820px){nav button{border-radius:999px}dialog{border-radius:28px}}
 </style>
 </head>
 <body>
