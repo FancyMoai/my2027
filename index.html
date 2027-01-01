@@ -62,6 +62,12 @@ h1{font-size:2.4rem}.ring{width:180px}.ring b{font-size:3.8rem}main,#login{paddi
 .det{max-height:0;overflow:hidden;transition:max-height .3s}.hito:hover,.hito:focus-within{transform:scale(1.03)}.hito:hover .det,.hito:focus-within .det{max-height:220px}
 summary{cursor:pointer;font-weight:600}details.card{max-width:420px;padding:10px 16px}
 @media(min-width:820px){h1{font-size:3rem}.ring{width:230px}.ring b{font-size:5rem}#extra{display:block}.vm{display:none}#app main{max-width:none;margin-left:200px;padding-inline:24px}main>section{max-width:940px;margin-inline:auto}main>#pixels,main>#sueno{max-width:none}}
+:root{--bg:hsl(var(--h) 22% 12%)}:root.claro{--bg:hsl(var(--h) 35% 95%)}body{background-image:none}body::before,body::after{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chips button{border-radius:999px;padding:6px 12px}
+#dsum b{font-size:1.15rem}#alist .fila{grid-template-columns:86px 1fr 74px}
+.libro{display:flex;gap:14px}.libro>img,.tapa{width:88px;height:130px;flex:none;object-fit:cover;border-radius:6px 12px 12px 6px}.tapa{display:grid;place-content:center;padding:6px;text-align:center;color:#fff;font-weight:600;overflow:hidden}.libro>div:last-child{flex:1;min-width:0}
+#shelf{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;min-height:180px;padding:0 8px;border-bottom:12px solid hsl(28 35% 36%)}
+#shelf button{writing-mode:vertical-rl;flex:none;width:36px;padding:8px 4px;color:#fff;border:0;border-radius:5px 5px 0 0;overflow:hidden;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -76,8 +82,10 @@ summary{cursor:pointer;font-weight:600}details.card{max-width:420px;padding:10px
 <nav><button data-v="inicio" class=""><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Inicio</button>
 <button data-v="pixels" class=""><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Píxeles</button>
 <button data-v="sueno"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg>Sueño</button>
-<button data-v="fotos" class=""><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5"/></svg>Fotos</button>
-<button data-v="carta" class=""><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Carta</button>
+<button data-v="dinero"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l3-3h10l3 3M14 13h3"/></svg>Dinero</button>
+<button data-v="libros"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 1-2 14"/></svg>Libros</button>
+<button data-v="fotos" class="sec"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5"/></svg>Fotos</button>
+<button data-v="carta" class="sec"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Carta</button>
 <button data-v="stats" class="sec"><svg viewBox="0 0 24 24"><path d="M5 20v-9M12 20V4M19 20v-6"/></svg>Estadísticas</button>
 <button data-v="linea" class="sec"><svg viewBox="0 0 24 24"><path d="M6 3v18M6 7h12M6 15h9"/></svg>Timeline</button>
 <button data-v="ajustes" class="sec"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M9 5v6M15 13v6"/></svg>Ajustes</button>
@@ -114,7 +122,13 @@ summary{cursor:pointer;font-weight:600}details.card{max-width:420px;padding:10px
 <label>Color<select id="acolor"><option value="">Cambia cada mes</option><option value="265">Violeta</option><option value="205">Océano</option><option value="345">Frambuesa</option><option value="160">Bosque</option></select></label>
 <label>Fondo<select id="afondo"><option value="">Oscuro</option><option value="claro">Claro</option></select></label>
 <button id="copia">Descargar copia de mis datos</button></div></section>
-<section id="mas" hidden><h2>Más</h2><div class="dos"><button class="card" data-v="stats">Estadísticas</button><button class="card" data-v="linea">Timeline</button><button class="card" data-v="ajustes">Ajustes</button><button class="card" id="salir2">Salir</button></div></section>
+<section id="dinero" hidden><h2>Dinero y apuntes</h2><div class="trio" id="dsum"></div>
+<div class="card"><div class="chips" id="chips"></div><input id="at" placeholder="Título"><input id="ac" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Cuánto (€)"><input id="af" type="date" aria-label="Cuándo"><input id="ar" placeholder="Razón o detalle"><button id="aok" class="go">Añadir</button></div>
+<select id="ames" aria-label="Mes"></select><div id="alist"></div></section>
+<section id="libros" hidden><h2>Libros</h2><p id="lsum"></p>
+<details class="card"><summary>Añadir libro</summary><input id="lt" placeholder="Título"><input id="ln" type="number" min="1" inputmode="numeric" placeholder="Páginas totales"><input id="lp" type="number" min="0" inputmode="numeric" placeholder="Página por la que vas"><label>Portada (opcional)<input id="lc" type="file" accept="image/*"></label><button id="lok" class="go">Guardar libro</button></details>
+<div id="leyendo" class="dos"></div><h3>Estantería</h3><div id="shelf"></div><p id="sinfo2"></p></section>
+<section id="mas" hidden><h2>Más</h2><div class="dos"><button class="card" data-v="fotos">Fotos</button><button class="card" data-v="carta">Carta</button><button class="card" data-v="stats">Estadísticas</button><button class="card" data-v="linea">Timeline</button><button class="card" data-v="ajustes">Ajustes</button><button class="card" id="salir2">Salir</button></div></section>
 </main>
 </div>
 <dialog id="dia">
@@ -225,7 +239,7 @@ async function cargar(){
   if(mal)return say('No se pudo cargar: '+mal.error.message,1);
   dias=Object.fromEntries(r[0].data.map(d=>[d.fecha,d]));
   [fotosL,hitos,cuentas]=r.slice(1).map(x=>x.data);
-  await cargarExtra();say('');ver(vista);
+  await Promise.all([cargarExtra(),cargar3()]);say('');ver(vista);
 }
 async function alta(tabla,fila,lista){
   const {data,error}=await sb.from(tabla).insert(fila).select().single();
@@ -387,10 +401,10 @@ function ver(v){
   vista=v;
   for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==v;
   for(const b of document.querySelectorAll('nav [data-v]')){
-    const on=b.dataset.v===v||(b.dataset.v==='mas'&&['stats','linea','ajustes'].includes(v));
+    const on=b.dataset.v===v||(b.dataset.v==='mas'&&['stats','linea','ajustes','fotos','carta'].includes(v));
     on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
   }
-  ({inicio:pintar,pixels:pintarGrid,fotos,carta:cartas,stats,linea,sueno})[v]?.();
+  ({inicio:pintar,pixels:pintarGrid,fotos,carta:cartas,stats,linea,sueno,dinero,libros:estanteria})[v]?.();
 }
 function estilo(){
   const r=document.documentElement;
@@ -487,6 +501,108 @@ const leyenda=(id,l)=>$(id).replaceChildren(...l.map(([c,t])=>h('span',{},h('i',
 leyenda('leyp',[...[[7,'1-2: fatal o cabreado'],[35,'3-4: mal'],[63,'5-6: normal'],[91,'7-8: bien'],[119,'9-10: genial']].map(([u,t])=>[`hsl(${u} 62% 50%)`,t]),['var(--mu)','Sin nota'],['var(--ln)','Sin registrar']]);
 leyenda('leys',SUE.map(x=>[x[1],x[2]]));
 matchMedia('(min-width:820px)').onchange=()=>ver(vista);
+
+let apuntes=[],libros=[],paso3=false,tipoA='gasto';
+const TIPOS={gasto:'Gasto',ingreso:'Ingreso',tarea:'Tarea',evento:'Evento',habito:'Hábito',nota:'Nota',deseo:'Deseo',libro:'Libro'};
+const eur=n=>Number(n).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const tono=t=>[...t].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;
+async function todo(t){
+  const r=[];
+  for(let i=0;;i+=1000){
+    const {data,error}=await sb.from(t).select('*').order('id').range(i,i+999);
+    if(error)return null;
+    r.push(...data);if(data.length<1000)return r;
+  }
+}
+async function cargar3(){
+  const [a,l]=await Promise.all([todo('apuntes'),todo('libros')]);
+  paso3=!!(a&&l);if(paso3){apuntes=a;libros=l}
+}
+function chips(){
+  $('chips').replaceChildren(...Object.entries(TIPOS).map(([k,t])=>h('button',{textContent:t,className:k===tipoA?'go':'',onclick:()=>{tipoA=k;chips()}})));
+  $('ac').hidden=!['gasto','ingreso','deseo'].includes(tipoA);
+}
+async function apuntar(){
+  const titulo=$('at').value.trim(),fecha=$('af').value,razon=$('ar').value.trim();
+  const cantidad=$('ac').hidden||$('ac').value===''?null:Math.abs(+$('ac').value);
+  if(!titulo||!fecha)return say('Pon un título y un día.',1);
+  if((tipoA==='gasto'||tipoA==='ingreso')&&cantidad===null)return say('Falta la cantidad.',1);
+  let ok;
+  if(tipoA==='evento')ok=await alta('hitos',{fecha,titulo,descripcion:razon},hitos);
+  else if(tipoA==='habito'){
+    if(!paso2)return say('Primero ejecuta paso2.sql en Supabase.',1);
+    if(!habitos.includes(titulo))await guardaHab([...habitos,titulo]);
+    ok=habitos.includes(titulo);if(ok)say('Hábito añadido a la ficha del día');
+  }else{
+    if(!paso3)return say('Primero ejecuta paso3.sql en Supabase.',1);
+    ok=tipoA==='libro'?await alta('libros',{titulo},libros):await alta('apuntes',{tipo:tipoA,titulo,cantidad,fecha,razon},apuntes);
+  }
+  if(ok)$('at').value=$('ac').value=$('ar').value='';
+}
+function apunte(x){
+  const signo=x.tipo==='gasto'?'−':x.tipo==='ingreso'?'+':'';
+  return h('div',{className:'card'},h('small',{textContent:TIPOS[x.tipo]+' · '+fmt(x.fecha)}),
+    h('div',{className:'row'},h('b',{textContent:x.titulo}),h('b',{textContent:x.cantidad!=null?signo+eur(x.cantidad):''})),
+    h('p',{textContent:x.razon||''}),
+    h('div',{className:'row'},
+      x.tipo==='tarea'?h('label',{},h('input',{type:'checkbox',checked:x.hecho,onchange:async e=>{const v=e.target.checked;const {error}=await sb.from('apuntes').update({hecho:v}).eq('id',x.id);if(error)return say(error.message,1);x.hecho=v}}),' Hecha'):h('span'),
+      h('button',{textContent:'Borrar',onclick:()=>baja('apuntes',x,apuntes)})));
+}
+function dinero(){
+  const pref='2027-'+String(+$('ames').value+1).padStart(2,'0');
+  const l=apuntes.filter(x=>x.fecha.startsWith(pref)).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const suma=t=>l.filter(x=>x.tipo===t).reduce((a,x)=>a+Number(x.cantidad||0),0),g=suma('gasto'),i=suma('ingreso');
+  $('dsum').replaceChildren(...[[eur(g),'gastado'],[eur(i),'ingresado'],[eur(i-g),'balance']].map(([a,t])=>h('div',{className:'card'},h('b',{textContent:a}),t)));
+  const por={};
+  for(const x of l)if(x.tipo==='gasto'){const k=x.titulo.toLowerCase();(por[k]??=[x.titulo,0])[1]+=Number(x.cantidad||0)}
+  const top=Object.values(por).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $('alist').replaceChildren(
+    ...(top.length?[barras('En qué gastas más',top.map(([t,v])=>[t,v,eur(v)]))]:[]),
+    ...(l.length?l.map(apunte):[card('Nada este mes',paso3?'Añade tu primer apunte.':'Ejecuta paso3.sql en Supabase.')]));
+}
+async function editaLibro(x,cambios){
+  const {error}=await sb.from('libros').update(cambios).eq('id',x.id);
+  if(error)return say(error.message,1);
+  Object.assign(x,cambios);say('Guardado');ver(vista);
+}
+async function borraLibro(x){
+  if(await baja('libros',x,libros)&&x.portada)await bucket().remove([x.portada]);
+}
+async function estanteria(){
+  if(!paso3)return $('lsum').textContent='Para usar esta sección, ejecuta paso3.sql en Supabase.';
+  const leyendo=libros.filter(x=>!x.terminado),fin=libros.filter(x=>x.terminado),con=leyendo.filter(x=>x.portada),url={};
+  $('lsum').textContent=`Terminados en 2027: ${fin.filter(x=>x.terminado.startsWith('2027')).length}. Leyendo: ${leyendo.length}.`;
+  if(con.length){const {data}=await bucket().createSignedUrls(con.map(x=>x.portada),3600);data?.forEach((d,i)=>url[con[i].id]=d.signedUrl)}
+  $('leyendo').replaceChildren(...leyendo.map(x=>{
+    const pag=h('input',{type:'number',min:0,value:x.pagina,inputMode:'numeric',ariaLabel:'Página actual'});
+    const guarda=()=>{const pagina=Math.max(0,Math.round(+pag.value));editaLibro(x,x.total&&pagina>=x.total?{pagina,terminado:iso(new Date())}:{pagina})};
+    return h('div',{className:'card libro'},
+      url[x.id]?h('img',{src:url[x.id],alt:x.titulo}):h('div',{className:'tapa',textContent:x.titulo,style:`background:hsl(${tono(x.titulo)} 45% 42%)`}),
+      h('div',{},h('h3',{textContent:x.titulo}),
+        h('p',{textContent:'Página '+x.pagina+(x.total?` de ${x.total} (${Math.round(x.pagina/x.total*100)} %)`:'')}),
+        h('div',{className:'ev'},pag,h('button',{textContent:'Guardar',onclick:guarda})),
+        h('div',{className:'row'},h('button',{textContent:'Terminado',onclick:()=>editaLibro(x,{terminado:iso(new Date()),pagina:x.total||x.pagina})}),h('button',{textContent:'Borrar',onclick:()=>borraLibro(x)}))));
+  }));
+  $('shelf').replaceChildren(...(fin.length?fin.map(x=>h('button',{textContent:x.titulo,style:`background:hsl(${tono(x.titulo)} 45% 42%);height:${130+tono(x.titulo)%40}px`,onclick:()=>$('sinfo2').replaceChildren(h('b',{textContent:x.titulo+' '}),h('button',{textContent:'Seguir leyendo',onclick:()=>editaLibro(x,{terminado:null})}),h('button',{textContent:'Borrar',onclick:()=>borraLibro(x)}))})):['Aún no has terminado ninguno.']));
+  $('sinfo2').replaceChildren();
+}
+async function nuevoLibro(){
+  const titulo=$('lt').value.trim(),total=Math.round(+$('ln').value)||null,pagina=Math.max(0,Math.round(+$('lp').value)||0),f=$('lc').files[0];
+  if(!titulo)return say('Pon el título.',1);
+  if(!paso3)return say('Primero ejecuta paso3.sql en Supabase.',1);
+  let portada=null;
+  if(f){
+    const blob=await comprimir(f);portada=`${uid}/libros/${Date.now()}.jpg`;
+    const {error}=await bucket().upload(portada,blob,{contentType:blob.type});
+    if(error)return say(error.message,1);
+  }
+  if(await alta('libros',{titulo,total,pagina,portada},libros))$('lt').value=$('ln').value=$('lp').value=$('lc').value='';
+}
+chips();
+MESES.forEach((m,i)=>$('ames').add(new Option(m,i)));
+$('af').value=[INI,iso(new Date()),FIN].sort()[1];
+$('ames').value=+$('af').value.slice(5,7)-1;
+$('ames').onchange=dinero;$('aok').onclick=apuntar;$('lok').onclick=nuevoLibro;
 
 for(let i=1;i<=10;i++)$('nota').add(new Option(i,i));
 for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>ver(b.dataset.v);
